@@ -1,0 +1,138 @@
+type VideoLecture = 
+ record {
+   description: text;
+   id: nat;
+   postedAt: Timestamp;
+   postedBy: UserId;
+   title: text;
+   youtubeUrl: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserId = principal;
+type Timestamp = int;
+type TeacherProfile = 
+ record {
+   id: UserId;
+   joinDate: Timestamp;
+   name: text;
+   subjects: vec text;
+   teacherId: text;
+ };
+type StudentProfile = 
+ record {
+   className: text;
+   id: UserId;
+   joinDate: Timestamp;
+   name: text;
+   studentId: text;
+ };
+type QuizItem = 
+ record {
+   description: text;
+   id: nat;
+   postedAt: Timestamp;
+   postedBy: UserId;
+   quizUrl: text;
+   title: text;
+ };
+type PdfResource = 
+ record {
+   id: nat;
+   pdfUrl: text;
+   postedAt: Timestamp;
+   postedBy: UserId;
+   title: text;
+ };
+type PaymentTransaction = 
+ record {
+   amount: nat;
+   date: Timestamp;
+   id: nat;
+   method: PaymentMethod;
+   notes: text;
+   recordedBy: UserId;
+   studentId: UserId;
+ };
+type PaymentMethod = 
+ variant {
+   bank;
+   cash;
+ };
+type Notice = 
+ record {
+   body: text;
+   id: nat;
+   postedAt: Timestamp;
+   postedBy: UserId;
+   title: text;
+ };
+type FinancialRecord = 
+ record {
+   amountPaid: nat;
+   currency: text;
+   lastUpdated: Timestamp;
+   miscCharges: nat;
+   studentId: UserId;
+   tuitionAmount: nat;
+ };
+type AttendanceStatus = 
+ variant {
+   absent;
+   present;
+ };
+type AttendanceRecord = 
+ record {
+   date: int;
+   recordedAt: Timestamp;
+   recordedBy: UserId;
+   status: AttendanceStatus;
+   studentId: UserId;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  addPaymentTransaction: (tx: PaymentTransaction) -> (PaymentTransaction);
+  addPdfResource: (title: text, pdfUrl: text) -> (nat);
+  addQuiz: (title: text, description: text, quizUrl: text) -> (nat);
+  addVideoLecture: (title: text, description: text, youtubeUrl: text) ->
+   (nat);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  getCallerStudentProfile: () -> (opt StudentProfile) query;
+  getCallerTeacherProfile: () -> (opt TeacherProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getMyFinancialRecord: () -> (opt FinancialRecord) query;
+  getMyPaymentTransactions: () -> (vec PaymentTransaction) query;
+  getStudentAttendanceRecords: (studentId: UserId) ->
+   (vec AttendanceRecord) query;
+  getStudentFinancialRecord: (studentId: UserId) ->
+   (opt FinancialRecord) query;
+  getStudentPaymentTransactions: (studentId: UserId) ->
+   (vec PaymentTransaction) query;
+  getStudentProfile: (userId: UserId) -> (opt StudentProfile) query;
+  getTeacherProfile: (userId: UserId) -> (opt TeacherProfile) query;
+  isCallerAdmin: () -> (bool) query;
+  listAllFinancialRecords: () -> (vec FinancialRecord) query;
+  listAllPaymentTransactions: () -> (vec PaymentTransaction) query;
+  listAttendanceByDate: (date: int) -> (vec AttendanceRecord) query;
+  listNotices: () -> (vec Notice) query;
+  listPdfResources: () -> (vec PdfResource) query;
+  listQuizzes: () -> (vec QuizItem) query;
+  listStudents: () -> (vec StudentProfile) query;
+  listTeachers: () -> (vec TeacherProfile) query;
+  listVideoLectures: () -> (vec VideoLecture) query;
+  postNotice: (title: text, body: text) -> (nat);
+  recordAttendance: ("record": AttendanceRecord) -> ();
+  removeNotice: (noticeId: nat) -> ();
+  removePdfResource: (pdfId: nat) -> ();
+  removeQuiz: (quizId: nat) -> ();
+  removeStudentProfile: (userId: UserId) -> ();
+  removeTeacherProfile: (userId: UserId) -> ();
+  removeVideoLecture: (videoId: nat) -> ();
+  upsertFinancialRecord: ("record": FinancialRecord) -> ();
+  upsertStudentProfile: (profile: StudentProfile) -> ();
+  upsertTeacherProfile: (profile: TeacherProfile) -> ();
+}

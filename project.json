@@ -1,0 +1,24 @@
+{
+  "overview": "A fully responsive K-12 school management web app for ইয়াকুব আলী মডেল একাডেমি. Features a glassmorphic Royal Blue design, Bengali branding, role-based access (student vs admin), E-Learning Hub with video/PDF/quiz tabs, financial dues tracking in Bangladeshi Taka, and a secure admin panel for managing students, content, and notices.",
+  "features": [
+    "Bengali school branding with glassmorphic Royal Blue UI",
+    "Internet Identity login with student and admin roles",
+    "E-Learning Hub: Video Lectures, PDF Resources, Online Quizzes tabs",
+    "Financial card showing dues and payments in Bangladeshi Taka (৳)",
+    "Admin panel for managing student IDs, uploading content, and posting notices",
+    "Notices board visible to all users, writable only by admin",
+    "Fully responsive layout for mobile, tablet, and desktop"
+  ],
+  "category": "education",
+  "tags": [
+    "school",
+    "k-12",
+    "education",
+    "bengali",
+    "management",
+    "e-learning",
+    "glassmorphism",
+    "role-based-access"
+  ],
+  "last_updated": "2026-05-03T23:35:39.844Z"
+}
